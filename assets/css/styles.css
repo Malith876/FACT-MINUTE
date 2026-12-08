@@ -1,0 +1,225 @@
+/* ==========================================================================
+   Fact Minute — Custom Stylesheet (Complements Tailwind CSS Play CDN)
+   No Node.js required. Pure CSS3 with modern custom properties.
+   ========================================================================== */
+
+:root {
+  --fm-bg: #07090f;
+  --fm-surface: #0f1420;
+  --fm-surface-2: #151c2c;
+  --fm-border: rgba(255, 255, 255, 0.08);
+  --fm-gold: #f59e0b;
+  --fm-gold-light: #fbbf24;
+  --fm-cyan: #22d3ee;
+  --fm-text: #f8fafc;
+  --fm-muted: #94a3b8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--fm-bg);
+  color: var(--fm-text);
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background-color: var(--fm-bg);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: 'Outfit', system-ui, -apple-system, sans-serif;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #07090f;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #f59e0b;
+}
+
+/* Ambient Background Glows & Grid */
+.fm-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.fm-glass {
+  background: rgba(15, 20, 32, 0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.fm-glass-strong {
+  background: rgba(11, 15, 25, 0.9);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* Gradient Text */
+.fm-gradient-text {
+  background: linear-gradient(135deg, #fde68a 0%, #f59e0b 45%, #22d3ee 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Card Hover Glow */
+.fm-card {
+  background: linear-gradient(180deg, rgba(21, 28, 44, 0.85) 0%, rgba(12, 16, 26, 0.95) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.fm-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(245, 158, 11, 0.38);
+  box-shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.75), 0 0 28px -8px rgba(245, 158, 11, 0.18);
+}
+
+/* Thumbnail Zoom */
+.fm-thumb-wrap img {
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fm-card:hover .fm-thumb-wrap img {
+  transform: scale(1.06);
+}
+
+/* Interactive Reel Player Ken Burns Motion */
+@keyframes fmKenBurns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.1) translate3d(-1.5%, -1%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+.fm-reel-playing {
+  animation: fmKenBurns 14s ease-in-out infinite;
+}
+
+@keyframes fmPulseRing {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.55);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 14px rgba(245, 158, 11, 0);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0);
+  }
+}
+
+.fm-pulse-btn {
+  animation: fmPulseRing 2.4s infinite;
+}
+
+/* Modal Backdrop & Fade */
+.fm-modal {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease;
+}
+
+.fm-modal.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.fm-modal-panel {
+  transform: translateY(14px) scale(0.98);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fm-modal.is-open .fm-modal-panel {
+  transform: translateY(0) scale(1);
+}
+
+/* Toast Notification */
+.fm-toast {
+  transform: translateY(16px);
+  opacity: 0;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.fm-toast.is-visible {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* Filter Pill Active State */
+.fm-pill {
+  transition: all 0.2s ease;
+}
+
+.fm-pill.active {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: #07090f;
+  border-color: transparent;
+  font-weight: 700;
+  box-shadow: 0 6px 20px -4px rgba(245, 158, 11, 0.45);
+}
+
+/* Line Clamp Utilities */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Star Picker */
+.fm-star-btn {
+  transition: transform 0.15s ease, color 0.15s ease;
+}
+
+.fm-star-btn:hover {
+  transform: scale(1.18);
+}
+
+/* Mobile Menu Drawer */
+.fm-mobile-menu {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.28s ease;
+}
+
+.fm-mobile-menu.is-open {
+  max-height: 420px;
+}
